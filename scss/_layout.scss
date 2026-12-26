@@ -1,0 +1,210 @@
+@use "variables" as *;
+
+.banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: r(12);
+  padding: r(22) 20px;
+  border-bottom: 1px solid $line;
+  font-size: r(18);
+  text-align: center;
+}
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: relative;
+  min-height: r(104);
+  background: $bg-alt;
+  border-bottom: 1px solid $line;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: r(10);
+  font: 600 r(23) $title-font;
+  &__mark {
+    width: r(52);
+    height: r(52);
+  }
+}
+.nav {
+  display: flex;
+  gap: r(6);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  a {
+    padding: r(14) r(22);
+    border: 1px solid transparent;
+    border-radius: 10px;
+    color: $dim;
+    &:hover {
+      color: $text;
+    }
+    &.is-active {
+      background: $bg;
+      border-color: $line;
+      color: $text;
+    }
+  }
+}
+.contact {
+  padding: r(13) r(20);
+  border-radius: 10px;
+  background: $accent;
+  color: $bg;
+  font-weight: 500;
+  &:hover {
+    filter: brightness(1.1);
+  }
+}
+.menu-toggle,
+.burger {
+  display: none;
+}
+
+.footer {
+  &__cols {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: r(32);
+    padding-block: r(80) r(96);
+    h3 {
+      font: 500 r(20) $body-font;
+      margin-bottom: r(30);
+    }
+    li {
+      display: flex;
+      align-items: center;
+      gap: r(10);
+      margin-bottom: r(14);
+      color: $dim;
+    }
+    a:hover {
+      color: $text;
+    }
+    .btn {
+      padding: r(10) r(16);
+    }
+  }
+  &__buttons li {
+    margin-bottom: r(16);
+  }
+  .new {
+    border: 1px solid $line;
+    border-radius: 6px;
+    padding: r(1) r(10);
+    color: $text;
+    font-size: r(15);
+  }
+  &__bottom {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: r(24);
+    padding-block: r(44);
+    border-top: 1px solid $line;
+    color: $dim;
+    > p:last-child {
+      text-align: right;
+    }
+    a + a {
+      margin-left: r(14);
+      padding-left: r(14);
+      border-left: 1px solid $line;
+    }
+  }
+  .social {
+    display: flex;
+    gap: r(20);
+    font-size: r(26);
+    a {
+      display: flex;
+      color: $text;
+    }
+    a + a {
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    svg {
+      fill: currentColor;
+    }
+  }
+}
+
+@include below($tablet) {
+  .header {
+    min-height: 72px;
+    flex-wrap: wrap;
+  }
+  .contact {
+    margin-left: auto;
+    margin-right: 12px;
+    order: 2;
+  }
+  .burger {
+    order: 3;
+  }
+  .menu-toggle {
+    display: block;
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+  }
+  .burger {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+    span,
+    span::before,
+    span::after {
+      display: block;
+      width: 22px;
+      height: 2px;
+      background: $text;
+      content: "";
+    }
+    span::before {
+      transform: translateY(-7px);
+    }
+    span::after {
+      transform: translateY(5px);
+    }
+  }
+  .menu-toggle:focus-visible + .burger {
+    outline: 2px solid $accent;
+  }
+  .nav {
+    display: none;
+    position: static;
+    transform: none;
+    order: 5;
+    width: 100%;
+    flex-direction: column;
+    padding-bottom: 16px;
+  }
+  .menu-toggle:checked ~ .nav {
+    display: flex;
+  }
+  .footer__cols {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+@include below($mobile) {
+  .footer__cols {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .footer__bottom {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
+    > p:last-child {
+      text-align: center;
+    }
+  }
+}

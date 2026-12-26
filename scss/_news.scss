@@ -1,0 +1,200 @@
+@use "variables" as *;
+
+.news-hero {
+  padding-block: r(120);
+  border-bottom: 1px solid $line;
+  h1 {
+    font-size: r(80);
+    line-height: 1.5;
+  }
+  // абзац встаёт справа от слова «Informed»
+  p {
+    margin: r(-86) 0 0 r(410);
+    color: $muted;
+  }
+}
+.featured {
+  display: grid;
+  grid-template-columns: r(515) 1fr;
+  gap: r(80);
+  align-items: center;
+  padding-block: r(80);
+  border-bottom: 1px solid $line;
+  > img {
+    width: 100%;
+    aspect-ratio: 296 / 245;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  h2 {
+    font: 600 r(32) / 1.4 $body-font;
+    margin-bottom: r(30);
+  }
+  p {
+    color: $muted;
+    font-size: r(20);
+  }
+  &__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: r(20) r(50);
+    margin-top: r(50);
+    dt {
+      color: $dim;
+    }
+  }
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: r(16);
+    margin-top: r(50);
+    .stats-row {
+      margin: 0;
+    }
+  }
+}
+.stories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: r(30);
+  padding-block: r(80);
+}
+.story {
+  display: flex;
+  flex-direction: column;
+  > img {
+    width: 100%;
+    aspect-ratio: 296 / 128;
+    object-fit: cover;
+    border-radius: 12px;
+  }
+  h3 {
+    font: 600 r(20) / 1.4 $body-font;
+    margin: r(24) 0 r(10);
+  }
+  p {
+    color: $dim;
+    margin-bottom: r(28);
+  }
+  &__foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: r(20);
+    margin-top: auto;
+    .stats-row {
+      margin: 0;
+      flex-wrap: nowrap;
+    }
+    .btn {
+      flex: 1;
+      white-space: nowrap;
+      padding-block: r(14);
+    }
+  }
+}
+.videos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1px;
+  background: $line;
+  border-bottom: 1px solid $line;
+}
+.video {
+  padding: r(80);
+  background: $bg;
+  min-width: 0;
+  &:nth-child(odd) {
+    padding-left: var(--pad);
+  }
+  &:nth-child(even) {
+    padding-right: var(--pad);
+  }
+  h3 {
+    font: 600 r(24) / 1.4 $body-font;
+    margin: r(40) 0 r(10);
+  }
+  p {
+    color: $dim;
+  }
+  &__media {
+    display: block;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    img {
+      width: 100%;
+      aspect-ratio: 413 / 232;
+      object-fit: cover;
+    }
+    &:hover .video__play {
+      transform: scale(1.1);
+    }
+  }
+  &__play {
+    position: absolute;
+    left: r(36);
+    bottom: r(28);
+    width: r(58);
+    height: r(58);
+    border-radius: 50%;
+    background: $text;
+    transition: transform 0.2s;
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: #222;
+      clip-path: polygon(38% 28%, 74% 50%, 38% 72%);
+    }
+  }
+  &__time {
+    position: absolute;
+    right: r(30);
+    bottom: r(24);
+    color: #aaa;
+    font-size: r(18);
+  }
+}
+
+@include below($tablet) {
+  .news-hero {
+    padding-block: r(64);
+    h1 {
+      font-size: r(52);
+      line-height: 1.3;
+      br {
+        display: none;
+      }
+    }
+    p {
+      margin: r(24) 0 0;
+    }
+  }
+  .featured {
+    grid-template-columns: 1fr;
+    gap: r(32);
+    padding-block: r(48);
+    > img {
+      max-width: 560px;
+    }
+  }
+  .stories,
+  .videos {
+    grid-template-columns: 1fr;
+  }
+  .stories {
+    gap: 40px;
+    padding-block: r(48);
+  }
+  .video,
+  .video:nth-child(n) {
+    padding: r(48) var(--pad);
+  }
+}
+@include below($mobile) {
+  .news-hero h1 {
+    font-size: r(40);
+  }
+}

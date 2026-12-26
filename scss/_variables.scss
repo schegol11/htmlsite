@@ -1,0 +1,29 @@
+@use "sass:math";
+
+$bg: #141414;
+$bg-alt: #1a1a1a;
+$line: #262626;
+$text: #ffffff;
+$muted: #98989a;
+$dim: #666666;
+$accent: #ffd11a;
+$title-font: "Kumbh Sans", sans-serif;
+$body-font: "Inter Tight", sans-serif;
+$tablet: 1024px;
+$mobile: 640px;
+
+// px макета (1920) -> rem
+@function r($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+@mixin below($bp) {
+  @media (max-width: $bp) {
+    @content;
+  }
+}
+@mixin panel($bg: $bg-alt, $radius: 10px) {
+  background: $bg;
+  border: 1px solid $line;
+  border-radius: $radius;
+}

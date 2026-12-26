@@ -1,0 +1,89 @@
+@use "variables" as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+// весь макет масштабируется вместе с шириной экрана
+html {
+  font-size: clamp(12.5px, 0.8333vw, 16px);
+  scroll-behavior: smooth;
+}
+body {
+  background: $bg;
+  color: $text;
+  font: 400 r(18) / 1.5 $body-font;
+  --pad: #{r(162)};
+}
+img {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: $title-font;
+  font-weight: 500;
+  line-height: 1.2;
+}
+h4 {
+  font-weight: 500;
+  font-size: r(24);
+  line-height: 1.4;
+}
+h2 {
+  font-size: r(58);
+}
+svg {
+  width: 1em;
+  height: 1em;
+  flex: none;
+}
+:focus-visible {
+  outline: 2px solid $accent;
+  outline-offset: 2px;
+}
+
+.wrap {
+  padding-inline: var(--pad);
+}
+.wrap-left {
+  padding-left: var(--pad);
+}
+.sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+@include below($tablet) {
+  html {
+    font-size: 14px;
+  }
+  body {
+    --pad: #{r(56)};
+  }
+  h2 {
+    font-size: r(42);
+  }
+}
+@include below($mobile) {
+  body {
+    --pad: 20px;
+  }
+  h2 {
+    font-size: r(34);
+  }
+}
